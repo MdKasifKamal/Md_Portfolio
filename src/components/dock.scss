@@ -1,0 +1,122 @@
+.dock {
+    display: flex;
+    gap: .45rem;
+    position: absolute;
+    bottom: .75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    background: rgba(38, 38, 38, .48);
+    border: 1px solid rgba(255,255,255,.19);
+    padding: .48rem;
+    border-radius: 1.15rem;
+    box-shadow: 0 16px 45px rgba(0,0,0,.32);
+    backdrop-filter: blur(18px) saturate(160%);
+    max-width: calc(100% - 1.5rem);
+
+    .icon {
+        position: relative;
+        border: 0;
+        padding: .5rem;
+        border-radius: .72rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 1/1;
+        width: 3.15rem;
+        cursor: pointer;
+        transition: transform .18s ease, filter .18s ease;
+    }
+
+    .icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .icon span {
+        position: absolute;
+        bottom: calc(100% + 12px);
+        left: 50%;
+        transform: translate(-50%, 5px);
+        opacity: 0;
+        pointer-events: none;
+        padding: .3rem .45rem;
+        border-radius: .35rem;
+        background: rgba(20,20,20,.92);
+        color: white;
+        font: 600 .68rem/1 system-ui, sans-serif;
+        white-space: nowrap;
+        transition: .15s ease;
+    }
+
+    .icon:hover span,
+    .icon:focus-visible span {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    .github,
+    .cli {
+        background-color: black;
+    }
+
+    .note {
+        background: linear-gradient(to bottom, rgb(255, 179, 87), rgb(255, 153, 28))
+    }
+
+    .pdf {
+        background: linear-gradient(to bottom, rgb(255, 65, 78), rgb(255, 25, 40));
+    }
+
+    .calender,
+    .mail {
+        background: linear-gradient(to bottom, rgb(105, 94, 255), rgb(66, 52, 255));
+    }
+
+    .spotify {
+        background: linear-gradient(to bottom, rgb(78, 176, 33), rgb(53, 142, 12));
+    }
+
+    .link {
+        background: linear-gradient(to bottom, rgb(163, 97, 170), rgb(142, 33, 154));
+    }
+
+    .icon:hover {
+        transform: scale(1.16) translateY(-12%);
+        filter: brightness(1.08);
+        z-index: 2;
+    }
+
+    .icon:hover+.icon,
+    .icon:has(+ .icon:hover) {
+        transform: scale(1.07) translateY(-5%);
+    }
+
+    .icon.active::after {
+        content: "";
+        position: absolute;
+        bottom: -.28rem;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: white;
+    }
+}
+
+@media (max-width: 760px) {
+    .dock {
+        gap: .28rem;
+        overflow-x: auto;
+        left: .75rem;
+        right: .75rem;
+        width: auto;
+        transform: none;
+        justify-content: center;
+
+        .icon {
+            width: clamp(2.35rem, 10vw, 3.15rem);
+            flex: 0 0 auto;
+        }
+    }
+}

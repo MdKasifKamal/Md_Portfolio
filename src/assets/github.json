@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "image": "/movie-store.png",
+    "title": "Movie Store — Backend API",
+    "description": "A RESTful Node.js and Express API with complete CRUD operations, MVC architecture, and modular routing.",
+    "tags": ["Node.js", "Express", "REST API", "MVC", "Postman"],
+    "repoLink": "https://github.com/MdKasifKamal/Movie_Store",
+    "demoLink": null
+  },
+  {
+    "id": 2,
+    "image": "/amazon-clone.png",
+    "title": "Amazon Clone — Frontend",
+    "description": "A pixel-focused Amazon homepage replica built with HTML and CSS, emphasizing responsive desktop and mobile layouts.",
+    "tags": ["HTML", "CSS", "Responsive Design"],
+    "repoLink": "https://github.com/MdKasifKamal/Amazone_clone",
+    "demoLink": null
+  }
+]

@@ -1,0 +1,64 @@
+nav {
+    width: 100%;
+    height: 38px;
+    color: white;
+    padding-inline: 1rem;
+    background: rgba(18, 24, 38, .42);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(18px) saturate(140%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: .78rem;
+    text-shadow: 0 1px 8px rgba(0,0,0,.35);
+    position: relative;
+    z-index: 40;
+
+    .left,
+    .right {
+        display: flex;
+        align-items: center;
+        gap: .9rem;
+        height: 100%;
+    }
+
+    .apple-icon {
+        display: flex;
+        align-items: center;
+        width: 17px;
+    }
+
+    .apple-icon img {
+        width: 100%;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        white-space: nowrap;
+    }
+
+    .left .nav-item:first-of-type p {
+        font-weight: 750;
+    }
+
+    .nav-icon {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-icon img {
+        width: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        .left .nav-item:not(:first-of-type),
+        .nav-icon {
+            display: none;
+        }
+    }
+}
