@@ -38,6 +38,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: rgba(9,11,22,.88);
   box-shadow: 0 16px 60px rgba(0,0,0,.35);
   backdrop-filter: blur(18px);
+  animation: topbar-in .65s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes topbar-in {
+  from { opacity: 0; transform: translate(-50%, -24px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
 
 .brand { display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; }
@@ -76,6 +82,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .hero-grid { max-width: 960px; margin: auto; display: grid; grid-template-columns: 1fr 430px; gap: 55px; align-items: center; }
+.hero-copy { animation: hero-copy-in .85s cubic-bezier(.2,.75,.25,1) .12s both; }
+.hero-visual { animation: hero-visual-in 1s cubic-bezier(.2,.75,.25,1) .25s both; }
+
+@keyframes hero-copy-in {
+  from { opacity: 0; transform: translateX(-38px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hero-visual-in {
+  from { opacity: 0; transform: translateY(30px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .kicker { display: flex; align-items: center; gap: 7px; color: var(--blue); font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .kicker span { width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 .hero h1 { margin-top: 15px; font: 600 clamp(38px, 5vw, 60px)/1.03 'Manrope', sans-serif; letter-spacing: -.045em; }
@@ -238,6 +256,80 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.revealed { opacity: 1; transform: none; }
+.reveal.revealed.technology-card,
+.reveal.revealed.service-card {
+  animation: card-rise-in .55s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.skill-card-grid .reveal.revealed:nth-child(2),
+.services-grid .reveal.revealed:nth-child(2) { animation-delay: 90ms; }
+.skill-card-grid .reveal.revealed:nth-child(3),
+.services-grid .reveal.revealed:nth-child(3) { animation-delay: 180ms; }
+.skill-card-grid .reveal.revealed:nth-child(4),
+.services-grid .reveal.revealed:nth-child(4) { animation-delay: 270ms; }
+.skill-card-grid .reveal.revealed:nth-child(5),
+.services-grid .reveal.revealed:nth-child(5) { animation-delay: 360ms; }
+.skill-card-grid .reveal.revealed:nth-child(6),
+.services-grid .reveal.revealed:nth-child(6) { animation-delay: 450ms; }
+.services-grid .reveal.revealed:nth-child(7) { animation-delay: 540ms; }
+.services-grid .reveal.revealed:nth-child(8) { animation-delay: 630ms; }
+
+@keyframes card-rise-in {
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.primary,
+.topbar-cta,
+.gradient-button,
+.project-filters button,
+.assistant-toggle,
+.assistant-suggestions button {
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+
+.primary:hover,
+.topbar-cta:hover,
+.gradient-button:hover,
+.project-filters button:hover,
+.assistant-toggle:hover,
+.assistant-suggestions button:hover {
+  transform: translateY(-3px);
+}
+
+.technology-card,
+.service-card,
+.project-card,
+.contact-layout,
+.experience article {
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: .35s;
+  transition-timing-function: ease;
+}
+
+.technology-card:hover .technology-icon,
+.service-card:hover .service-icon {
+  transform: rotateY(360deg) scale(1.08);
+  transition: transform .65s cubic-bezier(.2,.75,.25,1);
+}
+
+.portrait-frame {
+  animation: portrait-float 4s ease-in-out 1.2s infinite;
+}
+
+@keyframes portrait-float {
+  0%, 100% { transform: translate(-20px, 12px); }
+  50% { transform: translate(-20px, 2px); }
+}
+
+.hero-meta {
+  animation: hero-meta-in .7s ease .55s both;
+}
+
+@keyframes hero-meta-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @media (max-width: 900px) {
   .topbar { width: calc(100% - 1.5rem); grid-template-columns: 1fr auto; }
@@ -268,6 +360,36 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .contact-footer { flex-direction: column; gap: 16px; }
   .site-footer { grid-template-columns: 1fr; text-align: center; }
   .footer-brand, .footer-links { justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .topbar,
+  .hero-copy,
+  .hero-visual,
+  .hero-meta,
+  .portrait-frame,
+  .reveal.revealed.technology-card,
+  .reveal.revealed.service-card {
+    animation: none;
+  }
+
+  .reveal,
+  .reveal.revealed {
+    transition: none;
+  }
+
+  .primary,
+  .topbar-cta,
+  .gradient-button,
+  .project-filters button,
+  .assistant-toggle,
+  .assistant-suggestions button,
+  .technology-card,
+  .service-card,
+  .project-card {
+    transition: none;
+  }
 }
 
 /* Reference-inspired full portfolio sections */
@@ -571,11 +693,57 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(62,111,255,.7);
   background: #11162b;
   border-right-color: rgba(244,65,100,.7);
+  animation: project-card-in .65s cubic-bezier(.2,.75,.25,1) backwards;
+  animation-delay: var(--project-delay, 0ms);
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-.project-card.reveal {
-  opacity: 1;
-  transform: none;
+.project-card:hover {
+  transform: translateY(-8px) perspective(900px) rotateX(1deg);
+  border-color: rgba(108,149,255,.95);
+  box-shadow: 0 24px 55px rgba(0,0,0,.38), 0 0 28px rgba(62,111,255,.14);
+}
+
+.project-card .project-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.12), transparent 58%);
+  transform: translateX(-120%);
+  transition: transform .75s ease;
+  pointer-events: none;
+}
+
+.project-card:hover .project-image::after {
+  transform: translateX(120%);
+}
+
+@keyframes project-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    animation: none;
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+  .project-card .project-image::after {
+    display: none;
+  }
 }
 
 .project-image {

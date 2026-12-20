@@ -186,7 +186,11 @@ function App() {
           </div>
           <div className="project-grid">
             {filteredProjects.map((project, index) => (
-              <article className={`project-card project-${index + 1} reveal`} key={project.id}>
+              <article
+                className={`project-card project-${index + 1}`}
+                key={`${projectFilter}-${project.id}`}
+                style={{ '--project-delay': `${index * 90}ms` }}
+              >
                 <div className="project-image">
                   <img src={project.image.startsWith('/') ? `${import.meta.env.BASE_URL}${project.image.slice(1)}` : project.image} alt="" />
                   <span>0{index + 1}</span>
