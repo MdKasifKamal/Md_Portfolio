@@ -249,7 +249,7 @@ function App() {
           </div>
           <div className="about-grid reveal">
             <div className="about-photo">
-            <img src={`${import.meta.env.BASE_URL}kasif-about-photo.jpg`} alt="Md Kasif Kamal" />
+            <img src={`${import.meta.env.BASE_URL}kasif-about-photo.png`} alt="Md Kasif Kamal" />
             </div>
             <div className="about-copy">
               <h3>Web developer focused on practical digital products.</h3>

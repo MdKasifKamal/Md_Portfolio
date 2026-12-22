@@ -746,13 +746,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .about-photo img {
   display: block;
-  width: 100%;
+  width: auto;
   height: 510px;
   max-width: 100%;
-  object-fit: cover;
-  object-position: center 38%;
+  object-fit: contain;
+  object-position: center bottom;
   border: 0;
-  border-radius: 24px;
+  border-radius: 0;
   box-shadow: none;
   filter: saturate(.92) contrast(1.03);
 }
@@ -1111,7 +1111,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .work .section-heading h2 { font-size: 38px; }
   .about-grid { grid-template-columns: 1fr; gap: 35px; }
   .about-photo { width: min(360px, 100%); height: auto; }
-  .about-photo img { width: 100%; height: min(480px, 120vw); max-width: 100%; }
+  .about-photo img { width: auto; height: min(480px, 120vw); max-width: 100%; }
   .skill-card-grid,
   .services-grid,
   .project-grid { grid-template-columns: 1fr; }
