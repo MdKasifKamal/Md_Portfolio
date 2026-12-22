@@ -307,9 +307,7 @@ function App() {
               ['API', 'Backend & API Development', 'Secure REST APIs, modular routes and efficient server-side logic.'],
               ['DB', 'Database Design', 'Structured SQL and MongoDB data models with reliable queries.'],
               ['AUTH', 'Authentication', 'Login systems, protected routes and role-based access.'],
-              ['UI', 'Responsive UI', 'Pixel-conscious layouts optimized for desktop and mobile.'],
-              ['↗', 'Performance', 'Code and asset improvements for faster web experiences.'],
-              ['☁', 'Deployment', 'Project setup, hosting configuration and production readiness.']
+              ['UI', 'Responsive UI', 'Pixel-conscious layouts optimized for desktop and mobile.']
             ].map(([icon, name, copy]) => (
               <article className="service-card reveal" key={name}>
                 <div className="service-icon">{icon}</div>

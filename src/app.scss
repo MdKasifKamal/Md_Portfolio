@@ -1470,3 +1470,103 @@ section[id] {
     transition: none !important;
   }
 }
+
+/* Compact six-card desktop rows */
+.skills-section,
+.services-section {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.skills-section .reference-heading,
+.services-section .reference-heading {
+  margin-bottom: 24px;
+}
+
+.skills-section .reference-heading h2,
+.services-section .reference-heading h2 {
+  font-size: 38px;
+}
+
+.skills-section .reference-heading p,
+.services-section .reference-heading p {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.skill-card-grid,
+.services-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.technology-card,
+.service-card {
+  min-height: 190px;
+  padding: 18px 10px;
+  border-radius: 8px;
+}
+
+.technology-icon,
+.service-icon {
+  min-width: 46px;
+  height: 46px;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.technology-card h3,
+.service-card h3 {
+  font-size: 15px;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.technology-card p,
+.service-card p {
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .skill-card-grid,
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .technology-card,
+  .service-card {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 700px) {
+  .skills-section,
+  .services-section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .skills-section .reference-heading h2,
+  .services-section .reference-heading h2 {
+    font-size: 32px;
+  }
+
+  .skill-card-grid,
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .technology-card,
+  .service-card {
+    min-height: 205px;
+  }
+}
+
+@media (max-width: 380px) {
+  .skill-card-grid,
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
