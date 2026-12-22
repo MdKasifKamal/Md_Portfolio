@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import githubData from './assets/github.json'
+import DateTime from './components/DateTime'
+import FireCursor from './components/FireCursor'
 import './app.scss'
 
 const education = [
@@ -14,11 +16,29 @@ const education = [
 const assistantReply = (question) => {
   const text = question.toLowerCase()
 
+  if (text.includes('html') || text.includes('css')) {
+    return 'HTML & CSS: Kasif creates responsive, accessible layouts with semantic HTML and modern CSS, including Flexbox, Grid, responsive breakpoints, component styling and clean visual structure.'
+  }
+  if (text.includes('javascript')) {
+    return 'JavaScript: Kasif uses JavaScript for dynamic browser behavior, DOM interactions, application logic, API data handling and efficient frontend functionality.'
+  }
+  if (text.includes('react')) {
+    return 'React: Kasif builds component-based interfaces, reusable UI sections, stateful interactions and manageable application flows using React hooks and modern JavaScript.'
+  }
+  if (text.includes('node')) {
+    return 'Node.js: Kasif develops backend services and REST APIs with JavaScript, including server routes, request handling, application logic and database integration.'
+  }
+  if (text.includes('express')) {
+    return 'Express.js: Kasif creates modular REST API routes and middleware for authentication, validation, CRUD operations and structured backend applications.'
+  }
+  if (text.includes('sql') || text.includes('database')) {
+    return 'SQL / Databases: Kasif structures application data, writes SQL queries and works with database concepts for reliable CRUD workflows and application data access.'
+  }
   if (text.includes('project') || text.includes('work')) {
     return 'Kasif has built a Node.js and Express REST API for Movie Store and an HTML/CSS Amazon homepage clone. Both projects are listed in the Projects section.'
   }
   if (text.includes('skill') || text.includes('stack') || text.includes('tech')) {
-    return 'Kasif’s skills include HTML, CSS, JavaScript, React, Node.js, Express, Python, SQL, prompt engineering, LLMs, RAG, Git, GitHub, VS Code, and Postman.'
+    return 'Kasif’s skills: HTML & CSS, JavaScript, React, Node.js, Express.js and SQL / Databases. Supporting tools include Python, prompt engineering, LLMs, RAG, Git, GitHub, VS Code and Postman.'
   }
   if (text.includes('experience') || text.includes('role') || text.includes('fresher')) {
     return 'Kasif is an entry-level web developer and fresher. He has hands-on project experience in frontend and backend development and is open to junior opportunities.'
@@ -35,6 +55,7 @@ const assistantReply = (question) => {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [assistantOpen, setAssistantOpen] = useState(false)
+  const [musicOpen, setMusicOpen] = useState(false)
   const [assistantInput, setAssistantInput] = useState('')
   const [activeSection, setActiveSection] = useState('home')
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -114,6 +135,7 @@ function App() {
 
   return (
     <div className="portfolio">
+      <FireCursor />
       <div className="scroll-progress" aria-hidden="true"><i style={{ width: `${scrollProgress}%` }} /></div>
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Kamal portfolio home">
@@ -134,7 +156,19 @@ function App() {
             </button>
           ))}
         </nav>
-        <button className="topbar-cta" type="button" onClick={() => scrollTo('contact')}>Hire Me <span>↗</span></button>
+        <div className="topbar-actions">
+          <div className="topbar-clock" aria-label="Current date and time"><DateTime /></div>
+          <button
+            className={musicOpen ? 'music-toggle active' : 'music-toggle'}
+            type="button"
+            aria-expanded={musicOpen}
+            aria-label="Toggle music player"
+            onClick={() => setMusicOpen(!musicOpen)}
+          >
+            <span aria-hidden="true">♪</span>
+          </button>
+          <button className="topbar-cta" type="button" onClick={() => scrollTo('contact')}>Hire Me <span>↗</span></button>
+        </div>
       </header>
 
       <main>
@@ -330,10 +364,38 @@ function App() {
         </div>
       </footer>
 
-      <button className={assistantOpen ? 'assistant-toggle open' : 'assistant-toggle'} type="button" onClick={() => setAssistantOpen(!assistantOpen)} aria-expanded={assistantOpen} aria-label="Toggle portfolio AI assistant">
-        <span className="spark">✦</span>
-        <span className="assistant-label">Ask AI</span>
-      </button>
+      {musicOpen && (
+        <aside className="music-player" aria-label="Music player">
+          <div className="music-player-head">
+            <div><span>♪</span><strong>Now Playing</strong></div>
+            <button type="button" onClick={() => setMusicOpen(false)} aria-label="Close music player">×</button>
+          </div>
+          <iframe
+            title="Spotify music player"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DX14CbVHtvHRB?utm_source=generator&theme=0"
+            width="100%"
+            height="352"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          />
+        </aside>
+      )}
+
+      <div className="floating-assistant-dock">
+        <button
+          className={musicOpen ? 'floating-music-toggle active' : 'floating-music-toggle'}
+          type="button"
+          onClick={() => setMusicOpen(!musicOpen)}
+          aria-expanded={musicOpen}
+          aria-label="Toggle music player"
+        >
+          ♪
+        </button>
+        <button className={assistantOpen ? 'assistant-toggle open' : 'assistant-toggle'} type="button" onClick={() => setAssistantOpen(!assistantOpen)} aria-expanded={assistantOpen} aria-label="Toggle portfolio AI assistant">
+          <span className="spark">✦</span>
+          <span className="assistant-label">Ask AI</span>
+        </button>
+      </div>
       {assistantOpen && (
         <aside className="assistant" aria-label="Portfolio AI assistant">
           <div className="assistant-head">
@@ -351,9 +413,11 @@ function App() {
             <button type="submit" aria-label="Send message">↑</button>
           </form>
           <div className="assistant-suggestions">
-            <button type="button" onClick={() => askAssistant('What are Kasif’s skills?')}>Skills</button>
+            <button type="button" onClick={() => askAssistant('Tell me about HTML and CSS')}>HTML/CSS</button>
+            <button type="button" onClick={() => askAssistant('Tell me about React')}>React</button>
+            <button type="button" onClick={() => askAssistant('Tell me about Node.js and Express')}>Node/Express</button>
+            <button type="button" onClick={() => askAssistant('Tell me about SQL and databases')}>SQL/DB</button>
             <button type="button" onClick={() => askAssistant('Tell me about his projects')}>Projects</button>
-            <button type="button" onClick={() => askAssistant('Is Kasif available for work?')}>Availability</button>
           </div>
         </aside>
       )}

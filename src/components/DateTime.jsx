@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 const DateTime = () => {
   const [dateTime, setDateTime] = useState('')
@@ -6,26 +6,24 @@ const DateTime = () => {
   useEffect(() => {
     const updateDateTime = () => {
       const now = new Date()
-      const formattedDateTime = now.toLocaleString('en-US', {
+      setDateTime(now.toLocaleString(undefined, {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
         hour: 'numeric',
         minute: '2-digit',
-        hour12: true
-      }).toLowerCase().replace(/,/g, '')
-      
-      setDateTime(formattedDateTime)
+        second: '2-digit'
+      }))
     }
 
     updateDateTime()
-    const interval = setInterval(updateDateTime, 1000)
+    const interval = window.setInterval(updateDateTime, 1000)
 
-    return () => clearInterval(interval)
+    return () => window.clearInterval(interval)
   }, [])
 
   return (
-    <div>{dateTime}</div>
+    <time>{dateTime}</time>
   )
 }
 
