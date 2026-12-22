@@ -738,11 +738,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: min(510px, 100%);
   aspect-ratio: 1;
   min-height: 0;
-  border-radius: 24px;
   justify-self: center;
   overflow: visible;
   background: transparent;
   border: 0;
+  box-shadow: none;
 }
 
 .about-photo img {
@@ -750,7 +750,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: saturate(.72) contrast(1.08) drop-shadow(0 24px 34px rgba(0,0,0,.32));
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: saturate(.72) contrast(1.08);
 }
 
 .about-copy h3 {
